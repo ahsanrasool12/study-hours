@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 2rem 1rem; background: #edf4f0; color: #18352c; font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 34rem; margin: 5vh auto; padding: clamp(1.25rem, 5vw, 2.5rem); background: white; border-radius: 1rem; box-shadow: 0 12px 36px #18352c15; }
+    h1 { margin: 0; line-height: 1.15; }
+    form { display: grid; gap: 0.65rem; margin-top: 1.5rem; }
+    label { font-weight: 650; }
+    input, button { width: 100%; font: inherit; padding: 0.7rem; border-radius: 0.45rem; }
+    input { border: 1px solid #78998c; margin-bottom: 0.4rem; }
+    button { border: 0; background: #17624b; color: white; cursor: pointer; font-weight: 650; }
+    .result { padding: 0.8rem; background: #dff4e9; border-radius: 0.4rem; }
+    .error { color: #a12626; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>{{ title }}</h1>
+    <p>Find out how many hours you plan to study each week.</p>
+    <form method="post">
+      <label for="hours">Study hours per day</label>
+      <input id="hours" name="hours" type="number" min="0" max="24" step="0.01" value="{{ hours }}" required>
+      <label for="days">Study days per week</label>
+      <input id="days" name="days" type="number" min="1" max="7" step="1" value="{{ days }}" required>
+      <button type="submit">Calculate weekly hours</button>
+    </form>
+    {% if total is not none %}
+    <p class="result" role="status">Weekly study time: <strong>{{ total }} hours</strong></p>
+    {% endif %}
+    {% if error %}
+    <p class="error" role="alert">{{ error }}</p>
+    {% endif %}
+  </main>
+</body>
+</html>
