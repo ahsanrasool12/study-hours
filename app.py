@@ -4,7 +4,7 @@ from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
-TITLE = "study week calculator"
+TITLE = "shingpo po calculator"
 
 
 @app.route("/", methods=["GET", "POST"])
