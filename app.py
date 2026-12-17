@@ -4,7 +4,7 @@ from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
-TITLE = "shingpo po calculator"
+TITLE = "week study planner calculator"
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -21,8 +21,10 @@ def index():
         try:
             daily_hours = Decimal(hours)
             study_days = int(days)
+
             if not daily_hours.is_finite():
                 raise ValueError
+
             if not (0 <= daily_hours <= 24 and 1 <= study_days <= 7):
                 raise ValueError
 
@@ -31,5 +33,10 @@ def index():
             error = "Enter 0 to 24 hours per day and 1 to 7 whole days."
 
     return render_template(
-        "index.html", title=TITLE, hours=hours, days=days, total=total, error=error
+        "index.html",
+        title=TITLE,
+        hours=hours,
+        days=days,
+        total=total,
+        error=error
     )
